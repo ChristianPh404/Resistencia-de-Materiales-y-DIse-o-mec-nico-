@@ -2747,4 +2747,193 @@ Por tanto, el momento estático vale:
     \label{tab:resumen_examen_triangular}
 \end{table}
 
+%=============================================================================
+\section{Problema de Examen: Viga Empotrada-Apoyada con Carga Uniforme y Momento en B (Curso 2025/2026)}
+
+\subsection{Enunciado y Geometría de Partida}
+
+Dada una viga de acero S275 de longitud $L = 2{,}25\text{ m}$ (empotrada en el extremo izquierdo $A$, $x = 0$, y con apoyo móvil en el extremo derecho $B$, $x = 2{,}25\text{ m}$), sometida a una carga uniformemente repartida $q_k = 10\text{ kN/m}$ y a un momento concentrado $M_k = 15\text{ kN}\cdot\text{m}$ aplicado en $B$, calcular:
+\begin{enumerate}[label=\alph*)]
+    \item Las reacciones en los apoyos, así como la expresión analítica de los esfuerzos cortantes $Q(x)$ y de los momentos flectores $M_f(x)$. Representar los diagramas de $Q$ y $M_f$.
+    \item Para la sección más desfavorable de la viga, comprobar la resistencia a tensiones normales debidas a flexión.
+    \item La flecha máxima en el tramo $AB$, imponiendo como condiciones de contorno que el giro es nulo en $x = 0$ y en $x = 2{,}25\text{ m}$.
+    \item Identificar la sección donde el cortante es máximo y calcular la tensión tangencial en los puntos $P_1$ (eje neutro) y $P_2$ (fibra extrema) de dicha sección.
+\end{enumerate}
+
+\begin{tcolorbox}[colback=blue!5!white,colframe=blue!75!black,title=\textbf{Datos del Problema y Criterio de Sección}]
+    \begin{itemize}
+        \item Material: Acero S275 ($f_{yk} = 275\text{ N/mm}^2$, $E = 2{,}1 \cdot 10^5\text{ N/mm}^2 = 2{,}1 \cdot 10^8\text{ kN/m}^2$).
+        \item Coeficientes de seguridad: $\gamma_f = 1{,}5$ (mayoración de cargas en ELU), $\gamma_s = 1{,}05$ (minoración del acero).
+        \item Cargas características: $q_k = 10\text{ kN/m}$ ($\implies q_d = 1{,}5 \cdot 10 = 15\text{ kN/m}$); $M_k = 15\text{ kN}\cdot\text{m}$.
+        \item \textbf{Sección transversal (cajón hueco rectangular):} $8\text{ cm} \times 10\text{ cm}$ ($80\text{ mm} \times 100\text{ mm}$), adoptando como espesor de pared $e = 10\text{ mm}$ ($b_{\text{int}} = 60\text{ mm}$, $h_{\text{int}} = 80\text{ mm}$).
+    \end{itemize}
+\end{tcolorbox}
+
+\subsection{Resolución Paso a Paso}
+
+\paso{1}{Equilibrio Estático y Resolución Hiperestática (EDE)}
+
+En el tramo $AB$ ($x \in [0,\; 2{,}25]\text{ m}$), cortando de izquierda a derecha con las reacciones en el empotramiento ($V_A \uparrow$, $M_A \circlearrowleft$), la ley de momentos flectores mayorados es:
+\begin{equation}
+    M_f(x) = V_A\,x - M_A - \frac{q_d\,x^2}{2} = V_A\,x - M_A - 7{,}5\,x^2
+\end{equation}
+Integrando la Ecuación Diferencial de la Elástica ($EI\,y'' = M_f(x)$):
+\begin{align}
+    EI\,y'(x) &= V_A\frac{x^2}{2} - M_A\,x - \frac{q_d\,x^3}{6} + C_1 \\
+    EI\,y(x)  &= V_A\frac{x^3}{6} - M_A\frac{x^2}{2} - \frac{q_d\,x^4}{24} + C_1\,x + C_2
+\end{align}
+Imponiendo las condiciones de contorno en $x = 0$ ($y(0) = 0 \implies C_2 = 0$; $y'(0) = 0 \implies C_1 = 0$) y las condiciones en $x = L = 2{,}25\text{ m}$ ($y(2{,}25) = 0$ y $y'(2{,}25) = 0$):
+\begin{equation}
+    \begin{cases}
+        \dfrac{2{,}25^2}{2}\,V_A - 2{,}25\,M_A = \dfrac{15 \cdot 2{,}25^3}{6} \\[8pt]
+        \dfrac{2{,}25^3}{6}\,V_A - \dfrac{2{,}25^2}{2}\,M_A = \dfrac{15 \cdot 2{,}25^4}{24}
+    \end{cases}
+    \implies
+    \boxed{V_A = 16{,}875\text{ kN} \uparrow}, \quad \boxed{M_A = 6{,}328\text{ kN}\cdot\text{m}}
+\end{equation}
+Por equilibrio vertical global ($\sum F_y = 0$):
+\begin{equation}
+    V_B = q_d\,L - V_A = 15(2{,}25) - 16{,}875 = \boxed{16{,}875\text{ kN} \uparrow}
+\end{equation}
+
+\paso{2}{Leyes de Esfuerzos Cortantes y Momentos Flectores}
+
+\begin{align}
+    Q(x)   &= V_A - q_d\,x = 16{,}875 - 15\,x\text{ [kN]} \\
+    M_f(x) &= -6{,}328 + 16{,}875\,x - 7{,}5\,x^2\text{ [kN}\cdot\text{m]}
+\end{align}
+\begin{itemize}
+    \item Cortante máximo en valor absoluto: $|Q|_{\text{máx}} = \mathbf{16{,}875\text{ kN}}$ (en $x = 0$ y $x = 2{,}25\text{ m}$).
+    \item Punto de cortante nulo: $Q(x_0) = 0 \implies x_0 = \dfrac{16{,}875}{15} = 1{,}125\text{ m}$, donde $M_f(1{,}125) = +3{,}164\text{ kN}\cdot\text{m}$.
+    \item Momento flector máximo en valor absoluto: $|M_f|_{\text{máx}} = \mathbf{6{,}328\text{ kN}\cdot\text{m}}$ (en $x = 0$ y $x = 2{,}25\text{ m}$).
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \adjustbox{max width=0.92\textwidth}{%
+        \begin{tikzpicture}[>=Latex, thick]
+            % Diagrama Q(x)
+            \draw[->] (0,0) -- (5.2,0) node[right] {$x\text{ [m]}$};
+            \draw[->] (0,-1.6) -- (0,1.6) node[above] {$Q\text{ [kN]}$};
+            \fill[blue!15] (0,0) -- (0,1.2) -- (4.5,-1.2) -- (4.5,0) -- cycle;
+            \draw[line width=1.4pt, blue!80!black] (0,1.2) -- (4.5,-1.2);
+            \node[left, font=\footnotesize] at (0,1.2) {$+16{,}88$};
+            \node[right, font=\footnotesize] at (4.5,-1.2) {$-16{,}88$};
+            \node[below, font=\footnotesize] at (2.25,0) {$1{,}125$};
+
+            % Diagrama Mf(x)
+            \begin{scope}[xshift=7.2cm]
+                \draw[->] (0,0) -- (5.2,0) node[right] {$x\text{ [m]}$};
+                \draw[->] (0,-1.6) -- (0,1.6) node[above] {$M_f\text{ [kN}\cdot\text{m]}$};
+                \draw[line width=1.4pt, red!80!black, domain=0:4.5, samples=40]
+                    plot (\x, {-1.1 + 1.46*\x - 0.325*\x*\x});
+                \node[left, font=\footnotesize] at (0,-1.1) {$-6{,}33$};
+                \node[right, font=\footnotesize] at (4.5,-1.1) {$-6{,}33$};
+                \node[above, font=\footnotesize] at (2.25,0.58) {$+3{,}16$};
+            \end{scope}
+        \end{tikzpicture}%
+    }
+    \caption{Diagramas de esfuerzo cortante $Q(x)$ y momento flector $M_f(x)$ mayorados.}
+    \label{fig:examen_2526_diagramas}
+\end{figure}
+
+\paso{3}{Comprobación a Tensiones Normales (Apartado b)}
+
+Para la sección cajón hueca de $80 \times 100\text{ mm}$ (interior $60 \times 80\text{ mm}$):
+\begin{equation}
+    I_z = \frac{80 \cdot 100^3 - 60 \cdot 80^3}{12} = \mathbf{4{,}1067 \cdot 10^6\text{ mm}^4}, \qquad y_{\text{máx}} = \frac{100}{2} = 50\text{ mm}
+\end{equation}
+Tensión normal máxima en la sección más desfavorable ($|M_f|_{\text{máx}} = 6{,}328\text{ kN}\cdot\text{m} = 6{,}328 \cdot 10^6\text{ N}\cdot\text{mm}$):
+\begin{equation}
+    \sigma_{\text{máx}} = \frac{|M_f|_{\text{máx}} \cdot y_{\text{máx}}}{I_z} = \frac{6{,}328 \cdot 10^6 \cdot 50}{4{,}1067 \cdot 10^6} = \mathbf{77{,}05\text{ MPa}} \le f_{yd} = \frac{275}{1{,}05} = \mathbf{261{,}90\text{ MPa}}
+\end{equation}
+La sección \textbf{cumple holgadamente} a flexión.
+
+\paso{4}{Flecha Máxima en el Tramo AB (Apartado c)}
+
+Para el cálculo de deformaciones (ELS) se utilizan las cargas \textbf{sin mayorar} ($q_k = 10\text{ kN/m}$, $V_{A,k} = 11{,}25\text{ kN}$, $M_{A,k} = 4{,}219\text{ kN}\cdot\text{m}$). Por simetría, la flecha máxima se alcanza en el centro del vano ($x = 1{,}125\text{ m}$):
+\begin{align}
+    EI\,y(1{,}125) &= 11{,}25\frac{1{,}125^3}{6} - 4{,}219\frac{1{,}125^2}{2} - 10\frac{1{,}125^4}{24} = -0{,}6674\text{ kN}\cdot\text{m}^3 \\
+    EI &= (2{,}1 \cdot 10^8\text{ kN/m}^2)(4{,}1067 \cdot 10^{-6}\text{ m}^4) = 862{,}40\text{ kN}\cdot\text{m}^2 \\
+    \implies f_{\text{máx}} &= \frac{0{,}6674}{862{,}40} = 0{,}000774\text{ m} = \mathbf{0{,}77\text{ mm}}
+\end{align}
+
+\paso{5}{Tensiones Tangenciales en $P_1$ y $P_2$ (Apartado d)}
+
+En la sección de cortante máximo ($x = 0$, $Q_{\text{máx}} = 16{,}875\text{ kN} = 16\,875\text{ N}$):
+\begin{itemize}
+    \item \textbf{En $P_1$ (eje neutro, $y = 0$):} El momento estático de la media sección superior respecto al eje neutro es $S_z^* = (80\cdot 50)\cdot 25 - (60\cdot 40)\cdot 20 = \mathbf{52\,000\text{ mm}^3}$, y el ancho resistente son las dos almas ($b = 2 \cdot 10 = 20\text{ mm}$):
+          \begin{equation}
+              \tau_{P_1} = \frac{Q_{\text{máx}} \cdot S_z^*}{I_z \cdot b} = \frac{16\,875 \cdot 52\,000}{4{,}1067 \cdot 10^6 \cdot 20} = \mathbf{10{,}68\text{ MPa}}
+          \end{equation}
+    \item \textbf{En $P_2$ (fibra extrema superior/inferior, $y = \pm 50\text{ mm}$):} Al no existir área por encima de la fibra extrema ($S_z^* = 0$), la tensión tangencial es nula: $\tau_{P_2} = \mathbf{0\text{ MPa}}$.
+\end{itemize}
+
+%=============================================================================
+\section{Examen Parcial de Referencia (Viga Trapezoidal, Viga Rígida con Tirante y Teoría de Perfiles)}
+
+\subsection*{Ejercicio 1: Viga Apoyada-Empotrada con Carga Trapezoidal y Momento en $A$}
+
+\textbf{Enunciado:} Viga de longitud $L = 3\text{ m}$, simplemente apoyada en $A$ ($x = 0$) y empotrada en $B$ ($x = 3\text{ m}$), sometida a una carga trapezoidal creciente desde $q(0) = 5\text{ kN/m}$ hasta $q(3) = 35\text{ kN/m}$ ($q(x) = 5 + 10x\text{ [kN/m]}$) y a un momento concentrado antihorario $M_k = 10\text{ kN}\cdot\text{m}$ aplicado en $A$. Se pide:
+\begin{enumerate}[label=\alph*)]
+    \item Representar los diagramas de esfuerzos cortantes $Q(x)$ y momentos flectores $M_f(x)$.
+    \item Calcular la flecha en el centro del vano ($x = 1{,}5\text{ m}$).
+    \item Comprobar a ELU en la sección más desfavorecida.
+    \item Comprobar a ELS en la sección más desfavorecida.
+    \item Comprobación a tracción/cortante en la sección más desfavorecida.
+\end{enumerate}
+
+\paso{1}{Reacciones e Integración por la EDE (Valores Característicos)}
+
+Cortando de izquierda a derecha en $x \in [0, 3]\text{ m}$, la ley de momentos flectores es:
+\begin{equation}
+    M_f(x) = V_A\,x - 10 - 2{,}5\,x^2 - \frac{5}{3}x^3
+\end{equation}
+Integrando dos veces ($EI\,y'' = M_f(x)$) con $y(0) = 0 \implies C_2 = 0$ y las condiciones en el empotramiento $B$ ($y'(3) = 0$ e $y(3) = 0$):
+\begin{equation}
+    \boxed{V_A = 19{,}625\text{ kN} \uparrow}, \qquad \boxed{V_B = 40{,}375\text{ kN} \uparrow}, \qquad \boxed{M_B = -18{,}625\text{ kN}\cdot\text{m}}
+\end{equation}
+con constante de giro $C_1 = -2{,}0625\text{ kN}\cdot\text{m}^2$.
+
+\paso{2}{Leyes de Esfuerzos y Flecha en el Centro del Vano}
+\begin{align}
+    Q(x)   &= 19{,}625 - 5x - 5x^2\text{ [kN]} \\
+    M_f(x) &= -10 + 19{,}625\,x - 2{,}5\,x^2 - \frac{5}{3}x^3\text{ [kN}\cdot\text{m]}
+\end{align}
+\begin{itemize}
+    \item Cortante nulo en $x_0 = 1{,}543\text{ m}$ ($M_f(1{,}543) = +8{,}207\text{ kN}\cdot\text{m}$).
+    \item \textbf{Sección más desfavorecida:} En el empotramiento $B$ ($x = 3\text{ m}$), donde $|Q|_{\text{máx}} = \mathbf{40{,}375\text{ kN}}$ y $|M_f|_{\text{máx}} = \mathbf{18{,}625\text{ kN}\cdot\text{m}}$ (tracción en la fibra superior).
+    \item \textbf{Flecha en el centro del vano ($x = 1{,}5\text{ m}$):}
+          \begin{equation}
+              EI\,y(1{,}5) = 19{,}625\frac{1{,}5^3}{6} - 5(1{,}5)^2 - \frac{2{,}5}{12}(1{,}5)^4 - \frac{1}{12}(1{,}5)^5 - 2{,}0625(1{,}5) = \mathbf{-4{,}992\text{ kN}\cdot\text{m}^3}
+          \end{equation}
+          de modo que $f(1{,}5) = \dfrac{4{,}992}{EI}$ (hacia abajo).
+\end{itemize}
+\nt{Para completar los apartados c), d) y e) con valores numéricos concretos, basta sustituir el momento de inercia $I_z$, el canto $H$ y $f_{yd}$ del perfil asignado: $\sigma_{\text{máx}} = \gamma_f \frac{|M_f(B)|\,y_{\text{máx}}}{I_z} \le f_{yd}$ (ELU), $f_{\text{máx}} \le f_{\text{adm}}$ (ELS) y $\tau_{\text{máx}} = \gamma_f \frac{|Q(B)|\,S_z^*}{I_z\,b}$ (cortante).}
+
+\subsection*{Ejercicio 2: Viga Rígida con Tirante Inclinado de Acero y Pilar de Hormigón}
+
+\textbf{Planteamiento:} Una viga rígida $ABCD$ articulada en $A$ se sustenta mediante un tirante de acero en $B$ inclinado $\alpha = 30^\circ$ y un pilar vertical de hormigón de longitud $L_p = 4\text{ m}$ en $C$. En el extremo $D$ actúa una carga vertical $F$ que provoca un descenso $\delta_D = 10\text{ mm}$.
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{Cinemática de giro rígido respecto a $A$:} $\dfrac{\delta_B}{x_B} = \dfrac{\delta_C}{x_C} = \dfrac{\delta_D}{x_D}$, de donde se obtienen $\delta_B$ y $\delta_C$ a partir de $\delta_D = 10\text{ mm}$.
+    \item \textbf{Compatibilidad de deformaciones:} El alargamiento del tirante es $\Delta L_t = \delta_B \sin 30^\circ$ y el acortamiento del pilar es $\Delta L_p = \delta_C$. Aplicando Hooke ($\Delta L = \frac{N\,L}{E\,A}$), se obtienen directamente los axiles $N_{\text{tirante}}$ (tracción) y $N_{\text{pilar}}$ (compresión).
+    \item \textbf{Equilibrio global de momentos en $A$ ($\sum M_A = 0$):}
+          \begin{equation}
+              (N_{\text{tirante}}\sin 30^\circ)\cdot x_B + N_{\text{pilar}}\cdot x_C - F\cdot x_D = 0 \implies \text{se despeja } F
+          \end{equation}
+\end{enumerate}
+
+\subsection*{Ejercicio 3: Cuestiones Teóricas sobre Selección de Perfiles}
+
+\begin{enumerate}[label=\alph*)]
+    \item \textbf{¿Cuál es mejor ante esfuerzos de tracción o compresión pura?}
+          A igualdad de área transversal $A$, \textbf{los tres perfiles resisten exactamente igual} ($\sigma = N/A$), ya que la tensión normal axial solo depende del área y no de la forma de la sección (salvo en compresión esbelta con riesgo de pandeo, donde interesa un radio de giro mínimo $r_{\text{mín}}$ elevado).
+    \item \textbf{¿Qué tendrías en cuenta al elegir un perfil frente a flexión (ELU y ELS)?}
+          El \textbf{momento de inercia $I_z$} (que controla la rigidez $EI$ y reduce la flecha en ELS) y el \textbf{módulo resistente $W_z = I_z/y_{\text{máx}}$} (que controla la tensión normal máxima $\sigma = M_f/W_z$ en ELU). El \textbf{perfil en I vertical} es el óptimo porque concentra el material en las alas, lo más alejado posible del eje neutro.
+    \item \textbf{¿Qué mejorarías si no cumple la condición de ELU?}
+          (1) Aumentar el canto o elegir un perfil de mayor módulo resistente $W_z$; (2) emplear un acero de mayor límite elástico $f_{yk}$ (por ejemplo, pasar de S275 a S355); o (3) reducir el momento flector máximo acortando la luz o añadiendo un apoyo intermedio.
+\end{enumerate}
+
+
+
 
