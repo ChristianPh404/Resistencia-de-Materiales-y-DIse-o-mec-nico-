@@ -1,0 +1,280 @@
+\documentclass{report}
+
+\input{preamble}
+\input{macros}
+\input{letterfonts}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+\usepackage{chemfig}
+\usepackage{multicol}
+\usepackage{booktabs}
+\usepackage{siunitx}
+\usepackage{cancel}
+\usepackage{adjustbox}
+\usepackage{pdflscape}
+\usepackage[backend=biber, style=apa]{biblatex}
+\usepackage{caption}
+\usepackage[spanish,es-noindentfirst]{babel}
+\usepackage{lmodern}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, calc, decorations.pathreplacing, babel, shapes.geometric, patterns, patterns.meta}
+\usepackage{amsmath}
+\usepackage{csquotes}
+\usepackage{subcaption}
+\usepackage{float}
+
+\addto\captionsspanish{
+  \renewcommand{\contentsname}{Índice}
+}
+
+\definecolor{darkgreen}{rgb}{0,0.6,0}
+
+\title{\Huge{Resistencia de Materiales y Diseño Mecánico}\\[0.35em]
+\LARGE{Exámenes del Bloque I}\\[0.25em]
+\large\textit{Uniones, Columnas, Pandeo y Recipientes a Presión}}
+\author{\huge{Christian Pérez Hita}}
+\date{}
+
+\begin{document}
+\spanishdeactivate{.<>}
+\setcounter{tocdepth}{3}
+% \maketitle
+% \newpage
+% \pdfbookmark[section]{\contentsname}{contenidos}
+
+% \tableofcontents
+% \pagebreak
+\graphicspath{ {./Imagenes/} }
+
+%==============================================================================
+\chapter{Examen 1 — Bloque I}
+%==============================================================================
+
+%------------------------------------------------------------------------------
+\section{Preguntas de desarrollo corto}
+%------------------------------------------------------------------------------
+
+\qs{Unión roblonada a tope}{
+Para una unión roblonada a tope con seis filas de roblones y cuatro roblones por fila, indicar la carga máxima a cortadura, compresión y tracción que soportará cada módulo repetitivo si se trabaja con un coeficiente de seguridad $n$ y se aplica una carga $P$ sobre la unión.
+
+Los roblones tienen un diámetro $d$, el paso entre filas es $p'$, el paso es $p$ y el espesor del material a unir es $e$. Las tensiones máximas a cortadura, compresión y tracción son, respectivamente, $\tau$, $\sigma_c$ y $\sigma_t$.
+}
+
+\qs{Unión soldada a tope entre chapas de distinto espesor}{
+Para una unión soldada a tope de longitud de soldadura $l$ que une dos chapas de espesores $e_1$ y $e_2$ (con $e_1 < e_2$), determinar la carga máxima $P$ (a tracción) a la que puede ser sometido el sistema trabajando con un coeficiente de seguridad $n$.
+
+Las tensiones máximas a cortadura, compresión y tracción de la soldadura (metal de aportación) son, respectivamente, $\tau_s$, $\sigma_{cs}$ y $\sigma_{ts}$.
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth, scale=1.0]
+    % Chapa izquierda (perspectiva oblicua, estilo Figura 21)
+    \fill[gray!14] (0,0) -- (2.3,0) -- (2.3,0.38) -- (0,0.38) -- cycle;
+    \fill[gray!7]  (0,0.38) -- (2.3,0.38) -- (3.15,1.28) -- (0.85,1.28) -- cycle;
+    \draw[thick] (0,0) -- (2.3,0) -- (2.3,0.38) -- (0,0.38);
+    \draw[thick] (0.85,1.28) -- (3.15,1.28);
+
+    % Chapa derecha
+    \fill[blue!10] (2.82,0) -- (5.2,0) -- (5.2,0.38) -- (2.82,0.38) -- cycle;
+    \fill[blue!5]  (2.82,0.38) -- (5.2,0.38) -- (6.05,1.28) -- (3.67,1.28) -- cycle;
+    \draw[thick] (2.82,0) -- (5.2,0);
+    \draw[thick] (2.82,0.38) -- (5.2,0.38);
+    \draw[thick] (3.67,1.28) -- (6.05,1.28);
+
+    % Cordón de soldadura a tope (Metal de aportación)
+    \fill[gray!35]
+        (2.3,0) -- (2.82,0) -- (2.82,0.38)
+        .. controls (2.78,0.56) and (2.36,0.56) .. (2.3,0.38) -- cycle;
+    \fill[gray!28]
+        (2.3,0.38) .. controls (2.36,0.56) and (2.78,0.56) .. (2.82,0.38)
+        -- (3.67,1.28) .. controls (3.63,1.46) and (3.21,1.46) .. (3.15,1.28) -- cycle;
+    \draw[thick] (2.3,0) -- (2.3,0.38) .. controls (2.36,0.56) and (2.78,0.56) .. (2.82,0.38) -- (2.82,0);
+    \draw[thick] (2.3,0.38) -- (3.15,1.28);
+    \draw[thick] (2.82,0.38) -- (3.67,1.28);
+    \draw[thick] (3.15,1.28) .. controls (3.21,1.46) and (3.63,1.46) .. (3.67,1.28);
+
+    % Cota longitud de soldadura l
+    \draw[<->, thick] (3.30,0.34) -- (4.15,1.24) node[midway, right=3pt, font=\small] {$\mathbf{l}$};
+
+    % Flechas de carga P (izquierda y derecha)
+    \draw[thick, ->] (1.35,0.92) -- (0.40,0.92);
+    \draw[thick, ->] (0.40,0.62) -- (1.35,0.62);
+    \node[font=\small\bfseries] at (-0.05,0.77) {$P$};
+
+    \draw[thick, ->] (5.35,0.92) -- (6.30,0.92);
+    \draw[thick, ->] (6.30,0.62) -- (5.35,0.62);
+    \node[font=\small\bfseries] at (6.72,0.77) {$P$};
+
+    % Etiqueta Metal de aportación con flecha curva
+    \node[right, font=\small] (met) at (4.65,1.90) {Metal de aportación};
+    \draw[thick, ->] (4.62,1.88) .. controls (4.20,2.28) and (3.85,1.82) .. (3.58,1.42);
+\end{tikzpicture}
+\end{center}
+}
+
+\newpage
+%------------------------------------------------------------------------------
+\section{Problemas}
+%------------------------------------------------------------------------------
+
+\begin{Exercise}{Problema 1 (50\,\%) — Unión roblonada por solape y verificación de perfil HEB~100}{ej:b1_ex1_p1}
+La estructura de la figura inferior ha de sustentar un equipo que ejerce una carga $P = 2.000\text{ kg}$ sobre el perfil $B$ y que forma un ángulo $\alpha = 60^\circ$ con la horizontal.
+
+Verificar si la unión roblonada por solape que une el perfil $A$ y el perfil $B$, así como el perfil HEB~100, pueden soportar esta carga en ambos casos. Justificar la respuesta mediante los cálculos oportunos.
+
+\medskip
+\noindent\textbf{Especificaciones:}
+\begin{itemize}
+    \setlength{\itemsep}{1.5pt}
+    \setlength{\parskip}{0pt}
+    \item Considerar despreciables las deformaciones que puedan aparecer. Los perfiles $A$ y $B$ (chapas) están contenidos en la dirección del eje $Y\text{-}Y$ del perfil HEB~100.
+    \item Se debe trabajar con un coeficiente de seguridad $n = 3$ en todos los elementos (tanto a pandeo como en uniones).
+    \item \textbf{Unión roblonada:} matriz de $3 \times 5 = 15$ roblones; distancia entre centros de roblones de una misma fila $p = 4\text{ cm}$; distancia entre centros de roblones de un mismo módulo repetitivo $p_m = 5\text{ cm}$; diámetro de roblón $d = 1\text{ cm}$; tensión admisible a esfuerzo cortante $\tau_{\text{adm}} = 650\text{ kg/cm}^2$; tensión admisible a compresión $\sigma_{c,\text{adm}} = 1.200\text{ kg/cm}^2$; tensión admisible a tracción $\sigma_{t,\text{adm}} = 800\text{ kg/cm}^2$.
+    \item \textbf{Perfil $A$ (chapa plana):} espesor $t_A = 2\text{ cm}$; resistencia a esfuerzo cortante $\tau = 1.200\text{ kg/cm}^2$; resistencia a tracción y compresión $\sigma_t = \sigma_c = 2.200\text{ kg/cm}^2$; tensión en el límite de proporcionalidad $\sigma_{\text{lp}} = 2.600\text{ kg/cm}^2$; módulo de elasticidad $E = 1{,}25 \times 10^7\text{ kg/cm}^2$.
+    \item \textbf{Perfil $B$:} igual al anterior (mismo espesor $t_B = 2\text{ cm}$ y mismas propiedades mecánicas que el perfil $A$).
+    \item \textbf{Perfil HEB~100 (características en la tabla adjunta):} perfil soldado a una superficie indeformable (empotrado en su base); longitud $L = 280\text{ cm}$; resistencia a esfuerzo cortante $\tau = 1.400\text{ kg/cm}^2$; resistencia a tracción y compresión $\sigma_t = \sigma_c = 2.500\text{ kg/cm}^2$; tensión en el límite de proporcionalidad $\sigma_{\text{lp}} = 2.700\text{ kg/cm}^2$; módulo de elasticidad $E = 1{,}45 \times 10^7\text{ kg/cm}^2$.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\vspace{-4pt}
+\begin{tikzpicture}[>=Stealth, scale=0.80]
+    % Base empotrada
+    \fill[pattern=north east lines] (-1.0,-0.45) rectangle (1.4,0);
+    \draw[very thick] (-1.0,0) -- (1.4,0);
+
+    % Columna vertical HEB 100
+    \fill[gray!22] (-0.35,0) rectangle (0.35,4.8);
+    \draw[thick] (-0.35,0) rectangle (0.35,4.8);
+    \draw[thin] (-0.12,0) -- (-0.12,4.8);
+    \draw[thin] (0.12,0) -- (0.12,4.8);
+
+    % Cota L de la columna
+    \draw[<->, thin] (-1.1,0) -- (-1.1,4.8) node[midway, left, font=\small] {$L = 280\text{ cm}$};
+
+    % Perfil B (chapa exterior con bordes suavemente curvados, sobresaliendo por encima del tope del HEB 100 y por debajo del Perfil A)
+    \fill[blue!7]
+        (0.35,4.80)
+        .. controls (0.42,5.15) and (0.72,5.25) .. (1.15,5.25)
+        -- (6.10,5.25)
+        .. controls (6.40,5.25) and (6.50,5.10) .. (6.50,4.85)
+        -- (6.50,3.15)
+        .. controls (6.50,2.90) and (6.40,2.75) .. (6.10,2.75)
+        -- (1.15,2.75)
+        .. controls (0.72,2.75) and (0.42,2.85) .. (0.35,3.20)
+        -- cycle;
+    \draw[thick]
+        (0.35,4.80)
+        .. controls (0.42,5.15) and (0.72,5.25) .. (1.15,5.25)
+        -- (6.10,5.25)
+        .. controls (6.40,5.25) and (6.50,5.10) .. (6.50,4.85)
+        -- (6.50,3.15)
+        .. controls (6.50,2.90) and (6.40,2.75) .. (6.10,2.75)
+        -- (1.15,2.75)
+        .. controls (0.72,2.75) and (0.42,2.85) .. (0.35,3.20)
+        -- cycle;
+
+    % Perfil A (chapa rectangular interior solapada con los 15 roblones, enrasada arriba con el extremo superior del HEB 100)
+    \fill[orange!12] (0.35,3.20) rectangle (3.15,4.80);
+    \draw[thick] (0.35,3.20) rectangle (3.15,4.80);
+
+    % Eje horizontal central de la fila media de roblones (y = 4.00)
+    \draw[dash dot, thin, gray!75!black] (0.35,4.00) -- (6.50,4.00);
+
+    % Matriz de 3x5 roblones (15 roblones)
+    \foreach \col in {0,1,2,3,4} {
+        \foreach \row in {0,1,2} {
+            \draw[thick, fill=white] ({0.75 + \col*0.50}, {3.55 + \row*0.45}) circle (2.6pt);
+        }
+    }
+
+    % Etiquetas de perfiles con líneas guía limpias
+    \draw[thin, ->] (1.75,5.75) node[above, font=\small] {Perfil $A$} -- (1.75,4.85);
+    \draw[thin, ->] (4.8,5.75) node[above, font=\small] {Perfil $B$} -- (4.8,5.28);
+    \draw[thin, ->] (1.35,0.50) node[right, font=\small] {Perfil HEB~100} -- (0.38,0.70);
+
+    % Cotas verticales 20 cm (Perfil A) y 30 cm (Perfil B)
+    \draw[<->, thin] (3.45,3.20) -- (3.45,4.80) node[midway, right, font=\footnotesize] {$20\text{ cm}$};
+    \draw[<->, thin] (7.05,2.75) -- (7.05,5.25) node[midway, right, font=\footnotesize] {$30\text{ cm}$};
+
+    % Cotas horizontales 24 cm y 276 cm (limpias bajo el conjunto)
+    \draw[thin, dashed] (3.15,3.20) -- (3.15,1.45);
+    \draw[thin, dashed] (6.50,3.15) -- (6.50,1.45);
+    \draw[<->, thin] (0.35,1.60) -- (3.15,1.60) node[midway, below, font=\footnotesize] {$24\text{ cm}$};
+    \draw[<->, thin] (3.15,1.60) -- (6.50,1.60) node[midway, below, font=\footnotesize] {$276\text{ cm}$};
+
+    % Punto de aplicación en el eje central de los roblones (y = 4.00) y carga P con ángulo alpha = 60°
+    \coordinate (Ppt) at (6.50,4.00);
+    \draw[very thick, red!75!black, ->] (Ppt) -- ++(240:2.05) node[right=4pt, font=\small] {$P = 2.000\text{ kg}$};
+    \draw[thin] ($(Ppt)+(-0.78,0)$) arc[start angle=180, end angle=240, radius=0.78];
+    \node[font=\footnotesize] at ($(Ppt)+(208:1.22)$) {$\alpha = 60^\circ$};
+    \filldraw[black] (Ppt) circle (2.2pt);
+
+    % Sección transversal del perfil HEB (a la derecha)
+    \begin{scope}[shift={(10.3,2.2)}, scale=0.85]
+        % Perfil I / HEB
+        \fill[gray!22] (-1.1,1.1) rectangle (1.1,1.45);
+        \fill[gray!22] (-1.1,-1.45) rectangle (1.1,-1.1);
+        \fill[gray!22] (-0.22,-1.1) rectangle (0.22,1.1);
+        \draw[thick] (-1.1,1.45) -- (1.1,1.45) -- (1.1,1.1) -- (0.22,1.1) -- (0.22,-1.1) -- (1.1,-1.1) -- (1.1,-1.45) -- (-1.1,-1.45) -- (-1.1,-1.1) -- (-0.22,-1.1) -- (-0.22,1.1) -- (-1.1,1.1) -- cycle;
+
+        % Ejes X-X y Y-Y
+        \draw[dash dot, thin] (-1.55,0) -- (2.05,0) node[right, font=\footnotesize] {$X$};
+        \draw[dash dot, thin] (0,-1.85) -- (0,1.85) node[above, font=\footnotesize] {$Y$};
+
+        % Cotas h, b, e, e1, h1 sin solapamientos
+        \draw[<->, thin] (-1.45,-1.45) -- (-1.45,1.45) node[midway, left, font=\scriptsize] {$h$};
+        \draw[<->, thin] (-1.1,-1.75) -- (1.1,-1.75) node[midway, below, font=\scriptsize] {$b$};
+        \draw[<->, thin] (1.35,-1.1) -- (1.35,1.1) node[pos=0.72, right, font=\scriptsize] {$h_1$};
+        \draw[<->, thin] (1.35,1.1) -- (1.35,1.45) node[midway, right, font=\scriptsize] {$e_1$};
+        \draw[<->, thin] (-0.22,0.55) -- (0.22,0.55) node[above=2pt, midway, font=\scriptsize, fill=white, inner sep=0.8pt] {$e$};
+    \end{scope}
+\end{tikzpicture}
+\caption{Esquema estructural de la unión roblonada por solape entre los perfiles $A$ y $B$ sobre el perfil HEB~100 y sección transversal de referencia.}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\vspace{-4pt}
+\caption{Características geométricas y mecánicas de los perfiles normalizados HEB~100 y HEB~120.}
+\label{tab:heb_ex1_p1}
+\adjustbox{max width=\textwidth}{%
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{3.0pt}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}
+\toprule
+\textbf{Perfil} &
+\textbf{\shortstack{$h$\\(mm)}} &
+\textbf{\shortstack{$b$\\(mm)}} &
+\textbf{\shortstack{$e$\\(mm)}} &
+\textbf{\shortstack{$e_1$\\(mm)}} &
+\textbf{\shortstack{$h_1$\\(mm)}} &
+\textbf{\shortstack{$u$\\(mm)}} &
+\textbf{\shortstack{Peso\\(kg/m)}} &
+\textbf{\shortstack{$A$\\($\text{cm}^2$)}} &
+\textbf{\shortstack{$I_x$\\($\text{cm}^4$)}} &
+\textbf{\shortstack{$W_x$\\($\text{cm}^3$)}} &
+\textbf{\shortstack{$i_x$\\(cm)}} &
+\textbf{\shortstack{$I_y$\\($\text{cm}^4$)}} &
+\textbf{\shortstack{$W_y$\\($\text{cm}^3$)}} &
+\textbf{\shortstack{$i_y$\\(cm)}} \\
+\midrule
+HEB 100 & 100 & 100 & 6,0 & 10 & 56 & 567 & 20,4 & 26,0 & 450 & 89,9 & 4,16 & 167 & 33,5 & 2,53 \\
+HEB 120 & 120 & 120 & 6,5 & 11 & 74 & 686 & 26,7 & 34,0 & 864 & 144,0 & 5,04 & 318 & 52,9 & 3,06 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+\end{Exercise}
+
+\begin{Exercise}{Problema 2 (35\,\%) — Verificación de depósito cilíndrico a presión/vacío}{ej:b1_ex1_p2}
+Se ha construido un depósito cilíndrico cerrado de diámetro $D = 250\text{ cm}$ y altura $L = 450\text{ cm}$ (volumen $V = 22{,}09\text{ m}^3$) con virolas de acero de $0{,}6\text{ cm}$ de espesor, tipo SA-515 Grado~70, unidas entre sí mediante junta soldada a tope en doble V, examinada por muestra.
+
+El depósito solo contiene $40{,}2\text{ kg}$ de 1-penteno. Las condiciones en el límite de trabajo son $300\,^\circ\text{F}$.
+
+¿Soporta el equipo las condiciones de trabajo indicadas? Justificar la respuesta mediante los cálculos necesarios. \textit{(No se consideran ni las cabezas ni el espesor de corrosión).}
+\end{Exercise}
+
+\end{document}
